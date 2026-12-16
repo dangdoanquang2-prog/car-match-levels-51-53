@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Car Match · Chơi thử Màn 51–53 · Đăng (Tito) · VNG Game Producer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F8FAFC;
+    --ink: #111827;
+    --sub: #4B5563;
+    --muted: #6B7280;
+    --line: #E5E7EB;
+    --accent: #E04F26;
+    --teal: #0F766E;
+    --asphalt: #464C5A;
+    --frame: #272D38;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 16px 24px;
+  }
+
+  /* Compact Single-Row Editorial Header */
+  header {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand h1 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand-sub {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .tabs { display: flex; gap: 5px; }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 34px;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--ink); }
+  .tab-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .badge-diff {
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+  }
+  .d-med { background: #ECFDF5; color: #15803D; }
+  .d-hard { background: #FEF3C7; color: #B45309; }
+  .d-super { background: #FEF2F2; color: #B91C1C; }
+
+  .sound-btn {
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--sub);
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.14s ease;
+  }
+  .sound-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .sound-btn.on { color: var(--teal); border-color: #99F6E4; background: #F0FDFA; }
+
+  /* Fit-to-Viewport Two-Column Workspace */
+  .workspace {
+    width: 100%;
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: minmax(300px, 376px) 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .workspace { grid-template-columns: 1fr; max-width: 410px; gap: 16px; }
+  }
+
+  /* Left: Clean Game Column */
+  .board-col {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .hud-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .hud-title { font-size: 0.88rem; font-weight: 800; color: var(--ink); }
+  .hud-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .hud-meta strong { color: var(--ink); }
+
+  .board-shell {
+    background: var(--frame);
+    border-radius: 14px;
+    padding: 6px;
+    position: relative;
+  }
+  .board-wrap {
+    position: relative;
+    background: var(--asphalt);
+    border-radius: 10px;
+    padding: 3px;
+  }
+  .grid {
+    display: grid;
+    gap: 1.5px;
+    position: relative;
+  }
+  .cell {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cell svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .cell.collectible { cursor: pointer; transition: transform 0.12s ease; }
+  .cell.collectible:hover { transform: translateY(-2px) scale(1.03); z-index: 4; }
+  .cell.collectible:active { transform: scale(0.94); }
+
+  /* Seamless Curtain Overlay Layer (Zero Horizontal Gaps!) */
+  .curtain-layer {
+    position: absolute;
+    inset: 3px;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .curtain-strip {
+    position: absolute;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .curtain-strip svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  /* Floating Toast on Unlock */
+  .toast {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: #111827;
+    color: #FFFFFF;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 20;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .hint-ring {
+    position: absolute;
+    inset: -2px;
+    border-radius: 11px;
+    border: 3px solid #FACC15;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.32);
+    pointer-events: none;
+    animation: pulseHint 0.9s infinite ease-in-out;
+    z-index: 9;
+  }
+  @keyframes pulseHint {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.65; }
+  }
+
+  .exit-bar {
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin: 7px 0 5px;
+  }
+
+  /* 7-Slot Matching Tray */
+  .tray {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    background: #1F2937;
+    padding: 6px;
+    border-radius: 12px;
+  }
+  .tray-slot {
+    aspect-ratio: 1 / 1;
+    background: #374151;
+    border: 1.5px solid #4B5563;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+  }
+  .tray-slot.danger { border-color: #F87171; background: rgba(239, 68, 68, 0.24); }
+  .tray-slot.matching {
+    border-color: #FDE047;
+    background: rgba(250, 204, 21, 0.32);
+    transform: scale(1.1);
+  }
+  .tray-slot svg { width: 100%; height: 100%; }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 9px;
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    padding: 8px 6px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.14s ease;
+    min-height: 40px;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-hint { border-color: #F59E0B; color: #92400E; background: #FFFBEB; }
+  .btn-hint:hover:not(:disabled) { background: #FEF3C7; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+  .btn-primary:hover { background: #C24120; border-color: #C24120; }
+
+  .status-banner {
+    display: none;
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.42;
+  }
+  .status-win { display: block; background: #ECFDF5; border: 1px solid #10B981; color: #065F46; }
+  .status-lose { display: block; background: #FEF2F2; border: 1px solid #EF4444; color: #991B1B; }
+
+  /* Right Column: Clean Editorial Info & Playtest Log */
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+  }
+  @media (max-width: 820px) {
+    .side-col { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+  }
+  .panel h2 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .desc-txt { font-size: 0.82rem; color: var(--sub); line-height: 1.52; margin-bottom: 10px; }
+
+  /* Clean Dash Lists */
+  ul.dash-list {
+    list-style: none;
+    padding-left: 0;
+    font-size: 0.81rem;
+    line-height: 1.55;
+    color: var(--sub);
+  }
+  ul.dash-list li {
+    position: relative;
+    padding-left: 15px;
+    margin-bottom: 6px;
+  }
+  ul.dash-list li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: #9CA3AF;
+    font-weight: 700;
+  }
+  ul.dash-list strong { color: var(--ink); }
+
+  /* Clean Hairline Mini Stats */
+  .mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+    margin-top: 12px;
+    gap: 10px;
+  }
+  .ms-item { padding-right: 8px; border-right: 1px solid var(--line); }
+  .ms-item:last-child { border-right: none; }
+  .ms-lbl { font-size: 0.7rem; color: var(--muted); }
+  .ms-val { font-size: 0.92rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+  /* Subtle Light Playtest Log Box (No heavy dark AI gradient!) */
+  .result-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .result-box h2 {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .result-sub { font-size: 0.76rem; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
+  .pt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.76rem;
+    margin-bottom: 12px;
+  }
+  .pt-table th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 5px 4px;
+    border-bottom: 1px solid #D1D5DB;
+  }
+  .pt-table td {
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pt-table tr:last-child td { border-bottom: none; }
+  .st-win { color: #15803D; font-weight: 700; }
+  .st-fail { color: #B91C1C; font-weight: 700; }
+
+  .pt-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-copy {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .btn-copy:hover { background: #374151; }
+  .copy-msg { font-size: 0.76rem; color: #15803D; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  
+    <div class="brand">
+      <h1>Car Match · Màn 51–53</h1>
+      <span class="brand-sub">Đăng (Tito) · VNG Game Producer</span>
+    </div>
+  <div class="header-right">
+    <div class="tabs" id="levelTabs"></div>
+    <button class="sound-btn on" id="soundBtn" onclick="toggleSound()" title="Bật / Tắt âm thanh">
+      <svg id="soundIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- LEFT: PLAYABLE SOFT-3D BOARD -->
+  <section class="board-col">
+    <div class="hud-bar">
+      <span class="hud-title" id="hudTitle">Màn 51</span>
+      <div class="hud-meta">
+        <span>Thời gian: <strong id="hudTimer">0s</strong></span>
+        <span>Còn: <strong id="hudRem">36</strong> xe</span>
+        <span>Bước: <strong id="hudMoves">0</strong></span>
+      </div>
+    </div>
+
+    <div class="board-shell">
+      <div class="toast" id="toast"></div>
+      <div class="board-wrap">
+        <div class="grid" id="grid"></div>
+        <div class="curtain-layer" id="curtainLayer"></div>
+      </div>
+    </div>
+
+    <div class="exit-bar">▼ &nbsp; LỐI THOÁT ĐÁY → KHAY GHÉP 7 Ô &nbsp; ▼</div>
+    <div class="tray" id="tray"></div>
+
+    <div class="controls">
+      <button class="btn" id="btnUndo" onclick="undoMove()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        Hoàn tác
+      </button>
+      <button class="btn btn-hint" onclick="showHint()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        Gợi ý
+      </button>
+      <button class="btn btn-primary" onclick="retryLevel()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        Chơi lại
+      </button>
+    </div>
+
+    <div class="status-banner" id="statusBanner"></div>
+  </section>
+
+  <!-- RIGHT: CLEAN EDITORIAL GUIDE & PLAYTEST RESULT -->
+  <aside class="side-col">
+    
+    <section class="panel">
+      <h2>Luật chơi nhanh</h2>
+      <ul class="dash-list">
+        <li><strong>Bấm xe có viền vàng &amp; đèn sáng</strong> để đưa xuống khay 7 ô; đủ 3 xe cùng màu sẽ tự ghép.</li>
+        <li><strong>Hộp ?</strong> vỡ khi rút xe nằm sát 4 hướng xung quanh; <strong>Chìa K1 / K2</strong> mở Rèm khóa cùng màu.</li>
+        <li>Chơi lần lượt <strong>Màn 51 → 52 → 53</strong> (hạn chế bấm Gợi ý để cảm nhận đúng độ khó nhé).</li>
+      </ul>
+      <div class="mini-stats" id="miniStats"></div>
+    </section>
+
+    <section class="result-box">
+      <h2>Kết quả chơi thử của bạn</h2>
+      <p class="result-sub">Tự động lưu số lượt, thời gian và khay cao nhất. Chơi xong (hoặc kẹt không qua nổi) bấm copy gửi lại Đăng nhé.</p>
+      <table class="pt-table">
+        <thead>
+          <tr>
+            <th>Màn</th>
+            <th>Lượt</th>
+            <th>Trạng thái</th>
+            <th>Khay max</th>
+            <th>Gợi ý</th>
+          </tr>
+        </thead>
+        <tbody id="ptRows"></tbody>
+      </table>
+      <div class="pt-actions">
+        <button class="btn-copy" onclick="copyPlaytestSummary()">Copy kết quả gửi Đăng</button>
+        <span class="copy-msg" id="copyMsg"></span>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<script>
+const MODE = "PLAYTEST";
+const LEVELS = [{"level": 51, "name": "Màn 51 · Vừa (Mở nhịp)", "difficulty_target": "Vừa", "grid": "7x7", "num_colors": 5, "total_cars": 36, "color_counts": {"Y": 6, "R": 9, "B": 9, "G": 6, "P": 6}, "hidden_cars_total": 10, "blockers": {"vertical_tunnels": 2, "horizontal_tunnels": 0, "mystery_boxes": 4, "locked_curtains": 0, "curtain_preparked_cars": 0, "tunnel_queued_cars": 6}, "solver_verified": true, "solver_moves": 36, "solver_max_tray": 5, "solver_first_match_move": 3, "solver_unlock_moves": {}, "solver_nodes_explored": 73, "simulation_1000": {"runs": 1000, "win_rate_pct": 56.1, "wins": 561, "avg_peak_tray_all": 6.84, "avg_peak_tray_wins": 6.72, "avg_first_match_move": 4.15}, "tactical_sim_500": {"runs": 500, "win_rate_pct": 92.0, "avg_peak_tray_wins": 6.0}, "spec": {"level": 51, "name": "Màn 51 · Vừa (Mở nhịp)", "difficulty_target": "Vừa", "H": 7, "W": 7, "walls": [[0, 0], [0, 2], [0, 3], [0, 4], [0, 6], [1, 0], [1, 6], [2, 0], [2, 6], [4, 0], [4, 6], [5, 0], [5, 3], [5, 6], [6, 0], [6, 3], [6, 6]], "tunnels": [{"id": "T1", "r": 0, "c": 1, "dir": "D", "queue": ["R", "G", "B"], "lock": null}, {"id": "T2", "r": 0, "c": 5, "dir": "D", "queue": ["B", "Y", "P"], "lock": null}], "curtains": [], "cars": [{"r": 1, "c": 1, "color": "Y", "box": false, "key": null}, {"r": 1, "c": 2, "color": "R", "box": false, "key": null}, {"r": 1, "c": 3, "color": "B", "box": false, "key": null}, {"r": 1, "c": 4, "color": "G", "box": false, "key": null}, {"r": 1, "c": 5, "color": "P", "box": false, "key": null}, {"r": 2, "c": 1, "color": "B", "box": false, "key": null}, {"r": 2, "c": 2, "color": "G", "box": true, "key": null}, {"r": 2, "c": 3, "color": "R", "box": false, "key": null}, {"r": 2, "c": 4, "color": "Y", "box": true, "key": null}, {"r": 2, "c": 5, "color": "P", "box": false, "key": null}, {"r": 3, "c": 0, "color": "G", "box": false, "key": null}, {"r": 3, "c": 1, "color": "R", "box": false, "key": null}, {"r": 3, "c": 2, "color": "B", "box": false, "key": null}, {"r": 3, "c": 3, "color": "Y", "box": false, "key": null}, {"r": 3, "c": 4, "color": "P", "box": false, "key": null}, {"r": 3, "c": 5, "color": "B", "box": false, "key": null}, {"r": 3, "c": 6, "color": "R", "box": false, "key": null}, {"r": 4, "c": 1, "color": "P", "box": false, "key": null}, {"r": 4, "c": 2, "color": "R", "box": true, "key": null}, {"r": 4, "c": 3, "color": "B", "box": false, "key": null}, {"r": 4, "c": 4, "color": "G", "box": true, "key": null}, {"r": 4, "c": 5, "color": "Y", "box": false, "key": null}, {"r": 5, "c": 1, "color": "R", "box": false, "key": null}, {"r": 5, "c": 2, "color": "B", "box": false, "key": null}, {"r": 5, "c": 4, "color": "P", "box": false, "key": null}, {"r": 5, "c": 5, "color": "Y", "box": false, "key": null}, {"r": 6, "c": 1, "color": "R", "box": false, "key": null}, {"r": 6, "c": 2, "color": "B", "box": false, "key": null}, {"r": 6, "c": 4, "color": "G", "box": false, "key": null}, {"r": 6, "c": 5, "color": "R", "box": false, "key": null}]}, "solution_path": [[6, 1], [5, 1], [6, 5], [5, 5], [4, 5], [5, 2], [3, 5], [6, 2], [2, 5], [2, 4], [1, 5], [3, 4], [2, 3], [3, 6], [4, 2], [1, 3], [1, 5], [3, 2], [1, 4], [2, 2], [4, 4], [1, 2], [3, 1], [1, 1], [1, 1], [1, 5], [3, 3], [1, 1], [3, 0], [6, 4], [1, 1], [2, 1], [4, 3], [1, 5], [4, 1], [5, 4]]}, {"level": 52, "name": "Màn 52 · Khó (Khóa chéo 1 rèm)", "difficulty_target": "Khó", "grid": "8x7", "num_colors": 6, "total_cars": 45, "color_counts": {"Y": 9, "P": 6, "B": 9, "R": 9, "O": 6, "G": 6}, "hidden_cars_total": 21, "blockers": {"vertical_tunnels": 0, "horizontal_tunnels": 2, "mystery_boxes": 6, "locked_curtains": 1, "curtain_preparked_cars": 4, "tunnel_queued_cars": 11}, "solver_verified": true, "solver_moves": 45, "solver_max_tray": 6, "solver_first_match_move": 5, "solver_unlock_moves": {"K_BLUE": 18}, "solver_nodes_explored": 82, "simulation_1000": {"runs": 1000, "win_rate_pct": 8.4, "wins": 84, "avg_peak_tray_all": 6.99, "avg_peak_tray_wins": 6.92, "avg_first_match_move": 6.03}, "tactical_sim_500": {"runs": 500, "win_rate_pct": 36.4, "avg_peak_tray_wins": 6.62}, "spec": {"level": 52, "name": "Màn 52 · Khó (Khóa chéo 1 rèm)", "difficulty_target": "Khó", "H": 8, "W": 7, "walls": [[0, 0], [0, 3], [0, 6], [1, 0], [1, 3], [1, 6], [2, 3], [3, 0], [3, 6], [4, 0], [4, 6], [6, 0], [6, 2], [6, 4], [6, 6], [7, 0], [7, 2], [7, 4], [7, 6]], "tunnels": [{"id": "TH_L", "r": 2, "c": 0, "dir": "R", "queue": ["O", "R", "Y", "B"], "lock": null}, {"id": "TH_R", "r": 2, "c": 6, "dir": "L", "queue": ["P", "G", "B", "Y"], "lock": null}, {"id": "TC_B", "r": 3, "c": 3, "dir": "D", "queue": ["R", "O", "G"], "lock": "K_BLUE"}], "curtains": [{"key_id": "K_BLUE", "color_name": "Xanh dương đậm", "hex": "#1565C0", "top_tunnel_id": "TC_B", "cells": [[4, 3], [5, 3], [6, 3], [7, 3]]}], "cars": [{"r": 4, "c": 3, "color": "Y", "box": false, "key": null}, {"r": 5, "c": 3, "color": "P", "box": false, "key": null}, {"r": 6, "c": 3, "color": "B", "box": false, "key": null}, {"r": 7, "c": 3, "color": "R", "box": false, "key": null}, {"r": 0, "c": 1, "color": "O", "box": false, "key": null}, {"r": 0, "c": 2, "color": "P", "box": false, "key": null}, {"r": 0, "c": 4, "color": "B", "box": false, "key": null}, {"r": 0, "c": 5, "color": "Y", "box": false, "key": null}, {"r": 1, "c": 1, "color": "R", "box": false, "key": null}, {"r": 1, "c": 2, "color": "G", "box": false, "key": "K_BLUE"}, {"r": 1, "c": 4, "color": "O", "box": false, "key": null}, {"r": 1, "c": 5, "color": "R", "box": false, "key": null}, {"r": 2, "c": 1, "color": "B", "box": true, "key": null}, {"r": 2, "c": 2, "color": "Y", "box": false, "key": null}, {"r": 2, "c": 4, "color": "P", "box": false, "key": null}, {"r": 2, "c": 5, "color": "R", "box": true, "key": null}, {"r": 3, "c": 1, "color": "Y", "box": false, "key": null}, {"r": 3, "c": 2, "color": "O", "box": true, "key": null}, {"r": 3, "c": 4, "color": "G", "box": true, "key": null}, {"r": 3, "c": 5, "color": "B", "box": false, "key": null}, {"r": 4, "c": 1, "color": "P", "box": false, "key": null}, {"r": 4, "c": 2, "color": "R", "box": false, "key": null}, {"r": 4, "c": 4, "color": "Y", "box": false, "key": null}, {"r": 4, "c": 5, "color": "B", "box": false, "key": null}, {"r": 5, "c": 0, "color": "R", "box": false, "key": null}, {"r": 5, "c": 1, "color": "G", "box": true, "key": null}, {"r": 5, "c": 2, "color": "B", "box": false, "key": null}, {"r": 5, "c": 4, "color": "R", "box": false, "key": null}, {"r": 5, "c": 5, "color": "Y", "box": true, "key": null}, {"r": 5, "c": 6, "color": "P", "box": false, "key": null}, {"r": 6, "c": 1, "color": "Y", "box": false, "key": null}, {"r": 6, "c": 5, "color": "G", "box": false, "key": null}, {"r": 7, "c": 1, "color": "O", "box": false, "key": null}, {"r": 7, "c": 5, "color": "B", "box": false, "key": null}]}, "solution_path": [[7, 5], [6, 5], [5, 5], [4, 5], [3, 5], [3, 4], [4, 4], [7, 1], [6, 1], [5, 1], [2, 4], [1, 4], [4, 1], [5, 6], [3, 1], [3, 2], [2, 2], [1, 2], [4, 3], [0, 4], [2, 1], [5, 2], [1, 1], [1, 5], [2, 5], [0, 2], [2, 5], [5, 3], [2, 5], [4, 2], [4, 3], [5, 0], [0, 1], [2, 1], [4, 3], [4, 3], [2, 1], [5, 4], [7, 3], [0, 5], [2, 1], [2, 1], [2, 5], [2, 5], [6, 3]]}, {"level": 53, "name": "Màn 53 · Siêu khó (7 màu & 2 rèm)", "difficulty_target": "Siêu khó (SUPER HARD)", "grid": "8x7", "num_colors": 7, "total_cars": 54, "color_counts": {"O": 6, "R": 9, "B": 9, "Y": 9, "K": 6, "G": 9, "P": 6}, "hidden_cars_total": 26, "blockers": {"vertical_tunnels": 0, "horizontal_tunnels": 2, "mystery_boxes": 8, "locked_curtains": 2, "curtain_preparked_cars": 6, "tunnel_queued_cars": 12}, "solver_verified": true, "solver_moves": 54, "solver_max_tray": 6, "solver_first_match_move": 6, "solver_unlock_moves": {"K_BLUE": 20, "K_GREEN": 22}, "solver_nodes_explored": 85, "simulation_1000": {"runs": 1000, "win_rate_pct": 3.2, "wins": 32, "avg_peak_tray_all": 7.0, "avg_peak_tray_wins": 6.94, "avg_first_match_move": 6.54}, "tactical_sim_500": {"runs": 500, "win_rate_pct": 7.4, "avg_peak_tray_wins": 6.7}, "spec": {"level": 53, "name": "Màn 53 · Siêu khó (7 màu & 2 rèm)", "difficulty_target": "Siêu khó (SUPER HARD)", "H": 8, "W": 7, "walls": [[0, 0], [0, 3], [0, 6], [4, 0], [4, 3], [4, 6], [5, 3], [6, 3], [7, 0], [7, 6]], "tunnels": [{"id": "TH_L", "r": 3, "c": 0, "dir": "R", "queue": ["K", "Y", "R"], "lock": null}, {"id": "TH_R", "r": 3, "c": 6, "dir": "L", "queue": ["O", "G", "B"], "lock": null}, {"id": "TC_B", "r": 4, "c": 2, "dir": "D", "queue": ["P", "R", "G"], "lock": "K_BLUE"}, {"id": "TC_G", "r": 4, "c": 4, "dir": "D", "queue": ["K", "B", "Y"], "lock": "K_GREEN"}], "curtains": [{"key_id": "K_BLUE", "color_name": "Xanh dương đậm", "hex": "#1565C0", "top_tunnel_id": "TC_B", "cells": [[5, 2], [6, 2], [7, 2]]}, {"key_id": "K_GREEN", "color_name": "Xanh lá", "hex": "#2E7D32", "top_tunnel_id": "TC_G", "cells": [[5, 4], [6, 4], [7, 4]]}], "cars": [{"r": 5, "c": 2, "color": "O", "box": false, "key": null}, {"r": 6, "c": 2, "color": "R", "box": false, "key": "K_GREEN"}, {"r": 7, "c": 2, "color": "B", "box": false, "key": null}, {"r": 5, "c": 4, "color": "Y", "box": false, "key": null}, {"r": 6, "c": 4, "color": "K", "box": false, "key": null}, {"r": 7, "c": 4, "color": "G", "box": false, "key": null}, {"r": 0, "c": 1, "color": "P", "box": false, "key": null}, {"r": 0, "c": 2, "color": "G", "box": false, "key": null}, {"r": 0, "c": 4, "color": "Y", "box": false, "key": null}, {"r": 0, "c": 5, "color": "R", "box": false, "key": null}, {"r": 1, "c": 0, "color": "B", "box": false, "key": null}, {"r": 1, "c": 1, "color": "O", "box": false, "key": null}, {"r": 1, "c": 2, "color": "R", "box": true, "key": null}, {"r": 1, "c": 3, "color": "G", "box": false, "key": "K_BLUE"}, {"r": 1, "c": 4, "color": "B", "box": true, "key": null}, {"r": 1, "c": 5, "color": "K", "box": false, "key": null}, {"r": 1, "c": 6, "color": "Y", "box": false, "key": null}, {"r": 2, "c": 0, "color": "G", "box": false, "key": null}, {"r": 2, "c": 1, "color": "Y", "box": true, "key": null}, {"r": 2, "c": 2, "color": "P", "box": false, "key": null}, {"r": 2, "c": 3, "color": "O", "box": true, "key": null}, {"r": 2, "c": 4, "color": "R", "box": false, "key": null}, {"r": 2, "c": 5, "color": "G", "box": true, "key": null}, {"r": 2, "c": 6, "color": "P", "box": false, "key": null}, {"r": 3, "c": 1, "color": "R", "box": true, "key": null}, {"r": 3, "c": 2, "color": "B", "box": false, "key": null}, {"r": 3, "c": 3, "color": "Y", "box": false, "key": null}, {"r": 3, "c": 4, "color": "G", "box": false, "key": null}, {"r": 3, "c": 5, "color": "B", "box": true, "key": null}, {"r": 4, "c": 1, "color": "K", "box": false, "key": null}, {"r": 4, "c": 5, "color": "O", "box": false, "key": null}, {"r": 5, "c": 0, "color": "Y", "box": false, "key": null}, {"r": 5, "c": 1, "color": "G", "box": false, "key": null}, {"r": 5, "c": 5, "color": "R", "box": false, "key": null}, {"r": 5, "c": 6, "color": "B", "box": false, "key": null}, {"r": 6, "c": 0, "color": "P", "box": false, "key": null}, {"r": 6, "c": 1, "color": "R", "box": true, "key": null}, {"r": 6, "c": 5, "color": "Y", "box": false, "key": null}, {"r": 6, "c": 6, "color": "O", "box": false, "key": null}, {"r": 7, "c": 1, "color": "K", "box": false, "key": null}, {"r": 7, "c": 3, "color": "P", "box": false, "key": null}, {"r": 7, "c": 5, "color": "B", "box": false, "key": null}]}, "solution_path": [[7, 1], [6, 1], [5, 1], [4, 1], [3, 1], [3, 1], [3, 1], [3, 1], [2, 1], [5, 0], [2, 0], [2, 2], [6, 0], [7, 3], [1, 0], [3, 2], [7, 5], [1, 1], [2, 3], [1, 3], [5, 2], [6, 2], [2, 4], [1, 2], [2, 5], [0, 2], [3, 4], [0, 1], [2, 6], [5, 2], [1, 4], [3, 5], [7, 2], [0, 4], [1, 6], [6, 5], [0, 5], [5, 2], [5, 5], [3, 5], [4, 5], [6, 6], [3, 5], [5, 2], [7, 4], [1, 5], [6, 4], [3, 3], [5, 4], [5, 4], [3, 5], [5, 4], [5, 4], [5, 6]]}];
+
+const CAR_PAL = {
+  R: ['#FF6B6B', '#E53935', '#A61C1C', '#FFFFFF'],
+  B: ['#5CC8FF', '#1E88E5', '#0D47A1', '#FFFFFF'],
+  Y: ['#FFF176', '#FDD835', '#D48806', '#3E2723'],
+  G: ['#86EFAC', '#2E9E47', '#14532D', '#FFFFFF'],
+  P: ['#D88BFF', '#8E24AA', '#4A148C', '#FFFFFF'],
+  O: ['#FFB74D', '#F57C00', '#B45309', '#FFFFFF'],
+  K: ['#FF85B8', '#EC407A', '#9D174D', '#FFFFFF']
+};
+const LOCK_PAL = {
+  K_BLUE:  ['#3B82F6', '#1D4ED8', '#1E3A8A', '1'],
+  K_GREEN: ['#4ADE80', '#16A34A', '#14532D', '2']
+};
+const DIR_VEC = { D:[1,0], U:[-1,0], L:[0,-1], R:[0,1] };
+const LEVEL_DESCS = {
+  51: 'Màn mở nhịp sau mốc 50: 5 màu, hành lang chữ U rộng 4 xe đáy, 2 Hầm dọc ngắn (3, 3) và 4 Hộp ?. Không dùng Rèm khóa — tạo nhiều hướng mở an toàn.',
+  52: 'Nâng lên 6 màu, 45 xe và ghép chéo 2 Hầm ngang (→4, ←4) + 6 Hộp ? + 1 Rèm khóa Xanh dương (4 xe dưới rèm + ống hầm 3). Chỉ mở 2 xe đáy lẻ, buộc mở cánh trái lấy chìa K1.',
+  53: 'Đỉnh khó 7 màu (khớp đúng 7 ô khay), 54 xe, 3 màu lẻ hàng đáy và 2 Rèm khóa nối tiếp (chìa K2 ẩn dưới Rèm 1). Giải được 100% không cần vật phẩm hỗ trợ.'
+};
+
+let curIdx = 0;
+let state = null;
+let historyStack = [];
+let hintCell = null;
+let isAnimating = false;
+let matchingColor = null;
+let soundOn = true;
+let audioCtx = null;
+
+let timerHandle = null;
+let startTs = null;
+let elapsedSec = 0;
+let usedHintThisRun = 0;
+let usedUndoThisRun = 0;
+let toastTimer = null;
+
+const playtestStats = {};
+LEVELS.forEach(lv => {
+  playtestStats[lv.level] = { attempts: 1, solved: false, bestSec: null, lastStatus: 'Chưa xong', maxTray: 0, hints: 0, undos: 0 };
+});
+
+/* ===== LIGHTWEIGHT WEB AUDIO (0 EXTERNAL FILES) ===== */
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === 'tap') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(480, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.06);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now); osc.stop(now + 0.075);
+    } else if (type === 'match') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.06);
+      osc.frequency.setValueAtTime(783.99, now + 0.12);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'unlock') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.3, now);
+      osc.frequency.setValueAtTime(880, now + 0.08);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now); osc.stop(now + 0.27);
+    } else if (type === 'lose') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.22);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now); osc.stop(now + 0.26);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  const btn = document.getElementById('soundBtn');
+  btn.classList.toggle('on', soundOn);
+  document.getElementById('soundIcon').innerHTML = soundOn
+    ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+    : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
+}
+
+/* ===== CORE CAR MATCH GAME ENGINE ===== */
+function cloneState(s) { return JSON.parse(JSON.stringify(s)); }
+
+function initState(levelObj) {
+  const spec = levelObj.spec;
+  const st = {
+    H: spec.H, W: spec.W,
+    walls: spec.walls.map(p => p[0]+','+p[1]),
+    tunnels: {}, tunnelPos: {},
+    curtains: {}, cellLock: {},
+    cars: {}, tray: [],
+    moves: 0, maxTray: 0, pathTaken: []
+  };
+  spec.tunnels.forEach(t => {
+    st.tunnels[t.id] = { ...t, queue: [...t.queue] };
+    st.tunnelPos[t.r+','+t.c] = t.id;
+  });
+  spec.curtains.forEach(cur => {
+    st.curtains[cur.key_id] = { ...cur, locked: true };
+    cur.cells.forEach(p => { st.cellLock[p[0]+','+p[1]] = cur.key_id; });
+  });
+  spec.cars.forEach(c => {
+    st.cars[c.r+','+c.c] = { color: c.color, box: c.box, key: c.key };
+  });
+  spawnAll(st);
+  return st;
+}
+function isLockedCell(st, key) {
+  const kid = st.cellLock[key];
+  return kid && st.curtains[kid].locked;
+}
+function isOccupied(st, key) {
+  return st.walls.includes(key) || !!st.tunnelPos[key] || !!st.cars[key];
+}
+function spawnAll(st) {
+  let changed = true;
+  while (changed) {
+    changed = false;
+    Object.values(st.tunnels).forEach(t => {
+      if (!t.queue.length) return;
+      if (t.lock && st.curtains[t.lock].locked) return;
+      const [dr, dc] = DIR_VEC[t.dir];
+      const nr = t.r + dr, nc = t.c + dc, nk = nr+','+nc;
+      if (nr >= 0 && nr < st.H && nc >= 0 && nc < st.W && !isOccupied(st, nk)) {
+        st.cars[nk] = { color: t.queue.shift(), box: false, key: null };
+        changed = true;
+      }
+    });
+  }
+}
+function getCollectible(st) {
+  const reach = new Set(), q = [];
+  for (let c = 0; c < st.W; c++) {
+    const k = (st.H - 1) + ',' + c;
+    if (!isOccupied(st, k)) { reach.add(k); q.push([st.H - 1, c]); }
+  }
+  while (q.length) {
+    const [r, c] = q.shift();
+    for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const nr = r + dr, nc = c + dc, nk = nr+','+nc;
+      if (nr >= 0 && nr < st.H && nc >= 0 && nc < st.W && !reach.has(nk) && !isOccupied(st, nk)) {
+        reach.add(nk); q.push([nr, nc]);
+      }
+    }
+  }
+  const legal = new Set();
+  for (const [k, car] of Object.entries(st.cars)) {
+    if (car.box || isLockedCell(st, k)) continue;
+    const [r, c] = k.split(',').map(Number);
+    let ok = (r === st.H - 1);
+    if (!ok) {
+      for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        if (reach.has((r+dr)+','+(c+dc))) { ok = true; break; }
+      }
+    }
+    if (ok) legal.add(k);
+  }
+  return legal;
+}
+function remainingCars(st) {
+  return Object.keys(st.cars).length + Object.values(st.tunnels).reduce((a, t) => a + t.queue.length, 0);
+}
+function applyMoveRaw(st, key, autoClearMatch) {
+  const car = st.cars[key];
+  delete st.cars[key];
+  st.moves += 1;
+  st.pathTaken.push(key);
+  const [r, c] = key.split(',').map(Number);
+  for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+    const nk = (r+dr)+','+(c+dc);
+    if (st.cars[nk] && st.cars[nk].box && !isLockedCell(st, nk)) st.cars[nk].box = false;
+  }
+  let unlockedNum = null;
+  if (car.key && st.curtains[car.key] && st.curtains[car.key].locked) {
+    st.curtains[car.key].locked = false;
+    unlockedNum = LOCK_PAL[car.key][3];
+  }
+  st.tray.push(car.color);
+  st.tray.sort();
+  if (st.tray.length > st.maxTray) st.maxTray = st.tray.length;
+
+  let matchedCol = null;
+  const cnt = {};
+  st.tray.forEach(x => cnt[x] = (cnt[x] || 0) + 1);
+  for (const [col, n] of Object.entries(cnt)) {
+    if (n >= 3) { matchedCol = col; break; }
+  }
+  if (autoClearMatch && matchedCol) {
+    let rem = 3;
+    st.tray = st.tray.filter(x => (x === matchedCol && rem > 0) ? (rem--, false) : true);
+  }
+  spawnAll(st);
+  return { matchedCol, unlockedNum };
+}
+
+/* ===== SOFT-3D SVG GRAPHICS ===== */
+function svgWall() {
+  return `<svg viewBox="0 0 58 58"><rect x="3" y="5.5" width="52" height="52" rx="8" fill="#1E293B" opacity="0.30"/><rect x="2" y="4" width="52" height="52" rx="8" fill="#B5865A"/><rect x="2" y="2" width="52" height="50" rx="8" fill="#E8C7A1" stroke="#C5986D" stroke-width="1.2"/><rect x="5" y="5" width="46" height="4" rx="2" fill="#F6E3CA" opacity="0.72"/><line x1="5" y1="28" x2="51" y2="28" stroke="#C5986D" stroke-width="1.1" opacity="0.65"/><line x1="28" y1="5" x2="28" y2="28" stroke="#C5986D" stroke-width="1.1" opacity="0.65"/><line x1="16" y1="28" x2="16" y2="49" stroke="#C5986D" stroke-width="1.1" opacity="0.65"/><line x1="40" y1="28" x2="40" y2="49" stroke="#C5986D" stroke-width="1.1" opacity="0.65"/></svg>`;
+}
+function svgBox() {
+  return `<svg viewBox="0 0 58 58"><rect x="6" y="8.5" width="47" height="47" rx="10" fill="#0F172A" opacity="0.34"/><rect x="5" y="7" width="47" height="47" rx="10" fill="#7C431C"/><rect x="5" y="4.5" width="47" height="45" rx="9.5" fill="#C47D42" stroke="#854D27" stroke-width="1.4"/><rect x="11" y="10.5" width="35" height="33" rx="4" fill="#AE6832" stroke="#854D27" stroke-width="1"/><line x1="12" y1="11.5" x2="45" y2="42.5" stroke="#854D27" stroke-width="1.5" opacity="0.5"/><line x1="45" y1="11.5" x2="12" y2="42.5" stroke="#854D27" stroke-width="1.5" opacity="0.5"/><circle cx="9" cy="8.5" r="1.6" fill="#FDE68A"/><circle cx="48" cy="8.5" r="1.6" fill="#FDE68A"/><circle cx="9" cy="45.5" r="1.6" fill="#FDE68A"/><circle cx="48" cy="45.5" r="1.6" fill="#FDE68A"/><text x="28.5" y="28.5" text-anchor="middle" dominant-baseline="central" font-family="Be Vietnam Pro, sans-serif" font-size="25" font-weight="800" fill="#FFFBEB" stroke="#6B3715" stroke-width="1">?</text></svg>`;
+}
+function svgKeyBadge(keyId) {
+  const [hi, mid, dark, num] = LOCK_PAL[keyId];
+  return `<g transform="translate(29,27)"><circle cx="0" cy="0" r="15" fill="#FFFFFF" opacity="0.96" stroke="${mid}" stroke-width="2.5"/><circle cx="-3.5" cy="-2.5" r="5" fill="none" stroke="${mid}" stroke-width="3.2"/><circle cx="-3.5" cy="-2.5" r="1.8" fill="${hi}"/><path d="M1.2,-0.8 L8.8,6.8 M5.2,3.2 L3,5.4 M7.8,5.8 L5.6,8" stroke="${dark}" stroke-width="2.8" stroke-linecap="round"/><rect x="3" y="-16" width="16" height="11.5" rx="5.7" fill="${dark}" stroke="#FFFFFF" stroke-width="1.4"/><text x="11" y="-10" text-anchor="middle" dominant-baseline="central" font-family="Be Vietnam Pro, sans-serif" font-size="8.2" font-weight="800" fill="#FFFFFF">K${num}</text></g>`;
+}
+function svgCar(colorCode, reachable, keyId, uid, compact) {
+  const [hi, mid, dark, txt] = CAR_PAL[colorCode];
+  const aura = reachable ? `<rect x="2" y="2" width="54" height="54" rx="15" fill="none" stroke="#FDE047" stroke-width="2.8"/><polygon points="13.5,51.5 7.5,60 21.5,60" fill="#FEF08A" opacity="0.55"/><polygon points="44.5,51.5 36.5,60 50.5,60" fill="#FEF08A" opacity="0.55"/>` : '';
+  const hlFill = reachable ? '#FFFFFF' : '#CBD5E1';
+  const hlStroke = reachable ? '#FACC15' : '#64748B';
+  const hlR = reachable ? 3.8 : 2.8;
+  const keySvg = keyId ? svgKeyBadge(keyId) : '';
+  return `<svg viewBox="0 0 58 58">${aura}<defs><linearGradient id="cg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${hi}"/><stop offset="55%" stop-color="${mid}"/><stop offset="100%" stop-color="${dark}"/></linearGradient></defs><rect x="7" y="10" width="47" height="47" rx="13" fill="#0F172A" opacity="0.34"/><rect x="2.8" y="30" width="4.5" height="7" rx="2" fill="${dark}"/><rect x="50.7" y="30" width="4.5" height="7" rx="2" fill="${dark}"/><rect x="5.5" y="8" width="47" height="47" rx="12.5" fill="${dark}"/><rect x="5.5" y="5.5" width="47" height="45.5" rx="12" fill="url(#cg_${uid})" stroke="${dark}" stroke-width="1"/><rect x="13.5" y="10.5" width="31" height="6.5" rx="3" fill="#1E293B" opacity="0.62"/><rect x="12" y="36" width="34" height="8.5" rx="3.5" fill="#0F172A" opacity="0.72"/><line x1="14.5" y1="38.5" x2="20.5" y2="38.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/><rect x="12.5" y="18" width="33" height="17.5" rx="7.5" fill="${hi}" opacity="0.92" stroke="${mid}" stroke-width="0.8"/><rect x="15.5" y="20" width="27" height="3.2" rx="1.6" fill="#FFFFFF" opacity="0.55"/><circle cx="15" cy="47.3" r="${hlR}" fill="${hlFill}" stroke="${hlStroke}" stroke-width="1.2"/><circle cx="43" cy="47.3" r="${hlR}" fill="${hlFill}" stroke="${hlStroke}" stroke-width="1.2"/>${compact ? '' : `<text x="29" y="27.5" text-anchor="middle" dominant-baseline="central" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800" fill="${txt}">${colorCode}</text>`}${keySvg}</svg>`;
+}
+function svgTunnel(count, dir, lockKey) {
+  let rim = '#6D28D9', badge = '#312E81', collar = '#EDE9FE';
+  if (lockKey) { rim = LOCK_PAL[lockKey][1]; badge = LOCK_PAL[lockKey][2]; collar = '#F3E8FF'; }
+  let mouth = '', arrow = '', cx = 29, cy = 20;
+  if (dir === 'D') {
+    mouth = '<path d="M11.5,52.5 L11.5,40.5 Q29,32.5 46.5,40.5 L46.5,52.5 Z" fill="#1E1B4B"/>';
+    arrow = '<path d="M29,40.5 L29,48.5 M25,45.5 L29,49.5 L33,45.5" stroke="#FDE047" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    cx = 29; cy = 19.5;
+  } else if (dir === 'R') {
+    mouth = '<path d="M52.5,12.5 L39.5,12.5 Q32.5,29 39.5,45.5 L52.5,45.5 Z" fill="#1E1B4B"/>';
+    arrow = '<path d="M39.5,29 L48.5,29 M44.5,25 L49.5,29 L44.5,33" stroke="#FDE047" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    cx = 20.5; cy = 29;
+  } else {
+    mouth = '<path d="M5.5,12.5 L18.5,12.5 Q25.5,29 18.5,45.5 L5.5,45.5 Z" fill="#1E1B4B"/>';
+    arrow = '<path d="M18.5,29 L9.5,29 M13.5,25 L8.5,29 L13.5,33" stroke="#FDE047" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    cx = 37.5; cy = 29;
+  }
+  return `<svg viewBox="0 0 58 58"><rect x="5" y="7.5" width="51" height="51" rx="12" fill="#0F172A" opacity="0.38"/><rect x="3.5" y="6" width="51" height="51" rx="12" fill="#5B21B6"/><rect x="3.5" y="3.5" width="51" height="49" rx="11.5" fill="${collar}" stroke="${rim}" stroke-width="2"/><rect x="7.5" y="6.5" width="43" height="4" rx="2" fill="#FFFFFF" opacity="0.85"/>${mouth}${arrow}<circle cx="${cx}" cy="${cy}" r="11.5" fill="${badge}" stroke="#FFFFFF" stroke-width="1.5"/><text x="${cx}" y="${cy+0.5}" text-anchor="middle" dominant-baseline="central" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">${count}</text></svg>`;
+}
+function svgSeamlessCurtain(curKey, numCells) {
+  const [hi, mid, dark, num] = LOCK_PAL[curKey];
+  const h = numCells * 58;
+  let ribs = '';
+  for (let y = 16; y < h - 24; y += 14) {
+    ribs += `<line x1="6" y1="${y}" x2="52" y2="${y}" stroke="#FFFFFF" stroke-width="1.2" opacity="0.30"/>`;
+  }
+  const py = h - 18;
+  return `<svg viewBox="0 0 58 ${h}" preserveAspectRatio="none">
+    <rect x="3.5" y="2" width="51" height="${h-4}" rx="12" fill="${mid}" stroke="${dark}" stroke-width="2.6"/>
+    <rect x="7" y="6" width="6.5" height="${h-12}" rx="3.2" fill="#FFFFFF" opacity="0.22"/>
+    ${ribs}
+    <rect x="7" y="-6" width="44" height="15" rx="7.5" fill="${dark}" stroke="#FFFFFF" stroke-width="1.4"/>
+    <text x="29" y="1.8" text-anchor="middle" dominant-baseline="central" font-family="Be Vietnam Pro, sans-serif" font-size="8.6" font-weight="800" fill="#FFFFFF">RÈM ${num}</text>
+    <g transform="translate(29,${py})">
+      <path d="M-5.5,-2.5 L-5.5,-8 A5.5,5.5 0 0 1 5.5,-8 L5.5,-2.5" fill="none" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
+      <rect x="-9.5" y="-2.5" width="19" height="14" rx="4" fill="#FACC15" stroke="#854D0E" stroke-width="1.5"/>
+      <circle cx="0" cy="3.2" r="2" fill="#422006"/>
+      <rect x="-1" y="4.2" width="2" height="3.8" rx="1" fill="#422006"/>
+    </g>
+  </svg>`;
+}
+
+/* ===== TIMER & INTERACTION ===== */
+function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
+function ensureTimerStarted() {
+  if (startTs !== null) return;
+  startTs = Date.now();
+  timerHandle = setInterval(() => {
+    elapsedSec = Math.floor((Date.now() - startTs) / 1000);
+    document.getElementById('hudTimer').textContent = elapsedSec + 's';
+  }, 250);
+}
+function resetTimer() {
+  stopTimer(); startTs = null; elapsedSec = 0;
+  document.getElementById('hudTimer').textContent = '0s';
+}
+
+function finalizeTurnTelemetry() {
+  const lvNum = LEVELS[curIdx].level;
+  const pt = playtestStats[lvNum];
+  if (state.maxTray > pt.maxTray) pt.maxTray = state.maxTray;
+
+  if (remainingCars(state) === 0 && state.tray.length === 0) {
+    stopTimer();
+    elapsedSec = startTs ? Math.max(1, Math.round((Date.now() - startTs) / 1000)) : 1;
+    pt.solved = true;
+    pt.lastStatus = `Thắng (${elapsedSec}s)`;
+    if (pt.bestSec === null || elapsedSec < pt.bestSec) pt.bestSec = elapsedSec;
+    playTone('unlock');
+  } else if (state.tray.length >= 7) {
+    stopTimer();
+    elapsedSec = startTs ? Math.max(1, Math.round((Date.now() - startTs) / 1000)) : 1;
+    pt.lastStatus = `Kẹt 7/7 (${elapsedSec}s)`;
+    playTone('lose');
+  }
+}
+
+function onCellClick(key) {
+  if (isAnimating || state.tray.length >= 7 || remainingCars(state) === 0) return;
+  const legal = getCollectible(state);
+  if (!legal.has(key)) return;
+  ensureTimerStarted();
+  historyStack.push(cloneState(state));
+  hintCell = null;
+
+  const { matchedCol, unlockedNum } = applyMoveRaw(state, key, false);
+  if (unlockedNum) {
+    playTone('unlock');
+    showToast(`Đã mở khóa Rèm ${unlockedNum}!`);
+  } else {
+    playTone('tap');
+  }
+
+  if (matchedCol) {
+    isAnimating = true;
+    matchingColor = matchedCol;
+    render();
+    setTimeout(() => {
+      let rem = 3;
+      state.tray = state.tray.filter(x => (x === matchedCol && rem > 0) ? (rem--, false) : true);
+      matchingColor = null;
+      isAnimating = false;
+      playTone('match');
+      finalizeTurnTelemetry();
+      render();
+    }, 220);
+  } else {
+    finalizeTurnTelemetry();
+    render();
+  }
+}
+
+function undoMove() {
+  if (isAnimating || !historyStack.length) return;
+  state = historyStack.pop();
+  usedUndoThisRun++;
+  playtestStats[LEVELS[curIdx].level].undos++;
+  hintCell = null;
+  render();
+}
+
+function retryLevel() {
+  if (isAnimating) return;
+  const lvNum = LEVELS[curIdx].level;
+  if (state && state.moves > 0) playtestStats[lvNum].attempts += 1;
+  startFreshLevel();
+}
+
+function startFreshLevel() {
+  state = initState(LEVELS[curIdx]);
+  historyStack = [];
+  hintCell = null;
+  matchingColor = null;
+  isAnimating = false;
+  usedHintThisRun = 0;
+  usedUndoThisRun = 0;
+  resetTimer();
+  render();
+}
+
+function showHint() {
+  if (isAnimating || state.tray.length >= 7 || remainingCars(state) === 0) return;
+  usedHintThisRun++;
+  playtestStats[LEVELS[curIdx].level].hints++;
+  const sol = LEVELS[curIdx].solution_path;
+  let onTrack = state.pathTaken.length < sol.length;
+  for (let i = 0; i < state.pathTaken.length && onTrack; i++) {
+    if (state.pathTaken[i] !== sol[i][0] + ',' + sol[i][1]) onTrack = false;
+  }
+  const legal = Array.from(getCollectible(state));
+  if (onTrack) {
+    const nxt = sol[state.pathTaken.length];
+    const k = nxt[0] + ',' + nxt[1];
+    if (legal.includes(k)) { hintCell = k; render(); return; }
+  }
+  let bestK = legal[0], bestScore = -1e9;
+  for (const mv of legal) {
+    const tmp = cloneState(state);
+    applyMoveRaw(tmp, mv, true);
+    let sc = tmp.tray.length >= 7 ? -999 : -tmp.tray.length * 18;
+    if (state.cars[mv].key) sc += 30;
+    const cnt = {};
+    tmp.tray.forEach(x => cnt[x] = (cnt[x] || 0) + 1);
+    Object.values(cnt).forEach(v => { if (v === 2) sc += 10; });
+    if (sc > bestScore) { bestScore = sc; bestK = mv; }
+  }
+  hintCell = bestK;
+  render();
+}
+
+function selectLevel(idx) {
+  if (isAnimating) return;
+  curIdx = idx;
+  startFreshLevel();
+}
+
+function renderTabs() {
+  const wrap = document.getElementById('levelTabs');
+  wrap.innerHTML = '';
+  LEVELS.forEach((lv, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (i === curIdx ? ' active' : '');
+    const cls = lv.level === 51 ? 'd-med' : (lv.level === 52 ? 'd-hard' : 'd-super');
+    const lbl = lv.level === 51 ? 'Vừa' : (lv.level === 52 ? 'Khó' : 'Siêu khó');
+    const mark = playtestStats[lv.level].solved ? ' ✓' : '';
+    btn.innerHTML = `Màn ${lv.level}${mark} <span class="badge-diff ${cls}">${lbl}</span>`;
+    btn.onclick = () => selectLevel(i);
+    wrap.appendChild(btn);
+  });
+}
+
+function renderPlaytestTable() {
+  const tbody = document.getElementById('ptRows');
+  tbody.innerHTML = LEVELS.map(lv => {
+    const p = playtestStats[lv.level];
+    const cls = p.solved ? 'st-win' : (p.lastStatus.startsWith('Kẹt') ? 'st-fail' : '');
+    const stText = p.solved ? `Thắng (${p.bestSec}s)` : p.lastStatus;
+    return `<tr><td>Màn ${lv.level}</td><td>${p.attempts}</td><td class="${cls}">${stText}</td><td>${p.maxTray}/7</td><td>${p.hints}</td></tr>`;
+  }).join('');
+}
+
+function copyPlaytestSummary() {
+  const lines = ['[Kết quả chơi thử Car Match · Màn 51–53]'];
+  LEVELS.forEach(lv => {
+    const p = playtestStats[lv.level];
+    lines.push(`– Màn ${lv.level}: ${p.solved ? 'Thắng' : p.lastStatus} | ${p.attempts} lượt | ${p.bestSec !== null ? p.bestSec + 's' : '--'} | Khay cao nhất ${p.maxTray}/7 | Gợi ý ${p.hints} | Hoàn tác ${p.undos}`);
+  });
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    const msg = document.getElementById('copyMsg');
+    msg.textContent = 'Đã copy! Dán gửi lại cho Đăng nhé.';
+    setTimeout(() => { msg.textContent = ''; }, 3000);
+  });
+}
+
+function render() {
+  renderTabs();
+  renderPlaytestTable();
+  const lv = LEVELS[curIdx];
+  const legal = getCollectible(state);
+
+  document.getElementById('hudTitle').textContent = `Màn ${lv.level} · ${lv.difficulty_target.replace(' (SUPER HARD)', '')}`;
+  document.getElementById('hudTimer').textContent = elapsedSec + 's';
+  document.getElementById('hudRem').textContent = remainingCars(state);
+  document.getElementById('hudMoves').textContent = state.moves;
+  document.getElementById('btnUndo').disabled = historyStack.length === 0 || isAnimating;
+
+  const grid = document.getElementById('grid');
+  grid.style.gridTemplateColumns = `repeat(${state.W}, 1fr)`;
+  grid.innerHTML = '';
+
+  for (let r = 0; r < state.H; r++) {
+    for (let c = 0; c < state.W; c++) {
+      const k = r+','+c;
+      const div = document.createElement('div');
+      div.className = 'cell';
+
+      if (state.walls.includes(k)) {
+        div.innerHTML = svgWall();
+      } else if (state.tunnelPos[k]) {
+        const t = state.tunnels[state.tunnelPos[k]];
+        const lockActive = (t.lock && state.curtains[t.lock].locked) ? t.lock : null;
+        div.innerHTML = svgTunnel(t.queue.length, t.dir, lockActive);
+      } else if (isLockedCell(state, k)) {
+        // Leave cell base clean; continuous curtain drawn in .curtain-layer above!
+        div.innerHTML = '';
+      } else if (state.cars[k]) {
+        const car = state.cars[k];
+        if (car.box) {
+          div.innerHTML = svgBox();
+        } else {
+          const isOpen = legal.has(k);
+          if (isOpen) {
+            div.classList.add('collectible');
+            div.onclick = () => onCellClick(k);
+          }
+          div.innerHTML = svgCar(car.color, isOpen, car.key, `${r}_${c}`, false) + (hintCell === k ? '<div class="hint-ring"></div>' : '');
+        }
+      }
+      grid.appendChild(div);
+    }
+  }
+
+  // Render seamless continuous Locked Curtain strips over the grid
+  const cLayer = document.getElementById('curtainLayer');
+  cLayer.innerHTML = '';
+  Object.values(state.curtains).forEach(cur => {
+    if (!cur.locked) return;
+    const rows = cur.cells.map(p => p[0]);
+    const rMin = Math.min(...rows), rMax = Math.max(...rows);
+    const col = cur.cells[0][1];
+    const span = rMax - rMin + 1;
+    const strip = document.createElement('div');
+    strip.className = 'curtain-strip';
+    strip.style.left = `${(col / state.W) * 100}%`;
+    strip.style.top = `${(rMin / state.H) * 100}%`;
+    strip.style.width = `${(1 / state.W) * 100}%`;
+    strip.style.height = `${(span / state.H) * 100}%`;
+    strip.innerHTML = svgSeamlessCurtain(cur.key_id, span);
+    cLayer.appendChild(strip);
+  });
+
+  // Render 7-slot tray
+  const trayEl = document.getElementById('tray');
+  trayEl.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const slot = document.createElement('div');
+    const col = state.tray[i];
+    slot.className = 'tray-slot'
+      + (matchingColor && col === matchingColor ? ' matching' : '')
+      + (!matchingColor && state.tray.length >= 6 && i >= 5 ? ' danger' : '');
+    if (col) slot.innerHTML = svgCar(col, false, null, `tray_${i}`, true);
+    trayEl.appendChild(slot);
+  }
+
+  // Status banner
+  const banner = document.getElementById('statusBanner');
+  banner.className = 'status-banner';
+  if (remainingCars(state) === 0 && state.tray.length === 0) {
+    banner.classList.add('status-win');
+    banner.textContent = `Hoàn thành ${lv.name} trong ${elapsedSec}s (${state.moves} bước · Khay cao nhất ${state.maxTray}/7 · Gợi ý ${usedHintThisRun}).`;
+  } else if (state.tray.length >= 7) {
+    banner.classList.add('status-lose');
+    banner.textContent = 'Đầy 7/7 ô khay! Bấm Hoàn tác hoặc Chơi lại để thử hướng mở đường khác.';
+  }
+
+  // Side info stats
+  const miniEl = document.getElementById('miniStats');
+  if (miniEl) {
+    miniEl.innerHTML = `
+      <div class="ms-item"><div class="ms-lbl">Số màu / Xe</div><div class="ms-val">${lv.num_colors} màu · ${lv.total_cars} xe</div></div>
+      <div class="ms-item"><div class="ms-lbl">Xe ẩn</div><div class="ms-val">${lv.hidden_cars_total}/${lv.total_cars} (${Math.round(lv.hidden_cars_total/lv.total_cars*100)}%)</div></div>
+      <div class="ms-item"><div class="ms-lbl">Rèm khóa</div><div class="ms-val">${lv.blockers.locked_curtains} rèm</div></div>
+    `;
+  }
+
+  if (MODE === 'SUBMISSION') {
+    document.getElementById('infoName').textContent = lv.name;
+    const dBadge = document.getElementById('infoDiff');
+    dBadge.textContent = lv.difficulty_target;
+    dBadge.className = 'badge-diff ' + (lv.level === 51 ? 'd-med' : (lv.level === 52 ? 'd-hard' : 'd-super'));
+    document.getElementById('infoDesc').textContent = LEVEL_DESCS[lv.level];
+    document.getElementById('proofList').innerHTML = `
+      <li><strong>Kiểm tra đường giải (0 vật phẩm):</strong> Giải được 100% trong ${lv.solver_moves} bước, khay cao nhất tối ưu <strong>${lv.solver_max_tray}/7</strong>, bộ 3 đầu ở bước <strong>${lv.solver_first_match_move}</strong>.</li>
+      <li><strong>Bot bấm ngẫu nhiên (1.000 lượt):</strong> Thắng <strong>${lv.simulation_1000.win_rate_pct}%</strong>.</li>
+      <li><strong>Bot tính trước 1 bước (500 lượt):</strong> Thắng <strong>${lv.tactical_sim_500.win_rate_pct}%</strong> (khay TB ván thắng <strong>${lv.tactical_sim_500.avg_peak_tray_wins}/7</strong>).</li>
+    `;
+  }
+}
+
+selectLevel(0);
+</script>
+</body>
+</html>
