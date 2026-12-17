@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Car Match · Chơi thử Màn 51–53 · Đăng (Tito) · VNG Game Producer</title>
+<title>Car Match · Bản chơi thử Màn 51, 52 & 53 (LA-316888 · Đoàn Quang Đăng)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -435,8 +435,8 @@
 <header>
   
     <div class="brand">
-      <h1>Car Match · Màn 51–53</h1>
-      <span class="brand-sub">Đăng (Tito) · VNG Game Producer</span>
+      <h1>Car Match · Thiết kế Màn 51–53</h1>
+      <span class="brand-sub">Đoàn Quang Đăng (LA-316888) · VNGGames Launchpad 2026</span>
     </div>
   <div class="header-right">
     <div class="tabs" id="levelTabs"></div>
@@ -491,18 +491,18 @@
   <aside class="side-col">
     
     <section class="panel">
-      <h2>Luật chơi nhanh</h2>
-      <ul class="dash-list">
-        <li><strong>Bấm xe có viền vàng &amp; đèn sáng</strong> để đưa xuống khay 7 ô; đủ 3 xe cùng màu sẽ tự ghép.</li>
-        <li><strong>Hộp ?</strong> vỡ khi rút xe nằm sát 4 hướng xung quanh; <strong>Chìa K1 / K2</strong> mở Rèm khóa cùng màu.</li>
-        <li>Chơi lần lượt <strong>Màn 51 → 52 → 53</strong> (hạn chế bấm Gợi ý để cảm nhận đúng độ khó nhé).</li>
-      </ul>
+      <h2>
+        <span id="infoName">Màn 51</span>
+        <span class="badge-diff d-med" id="infoDiff">Vừa</span>
+      </h2>
+      <p class="desc-txt" id="infoDesc"></p>
       <div class="mini-stats" id="miniStats"></div>
+      <ul class="dash-list" id="proofList" style="margin-top:12px;"></ul>
     </section>
 
     <section class="result-box">
-      <h2>Kết quả chơi thử của bạn</h2>
-      <p class="result-sub">Tự động lưu số lượt, thời gian và khay cao nhất. Chơi xong (hoặc kẹt không qua nổi) bấm copy gửi lại Đăng nhé.</p>
+      <h2>Ghi nhận lượt chơi của bạn</h2>
+      <p class="result-sub">Tự động lưu số lượt, thời gian và khay cao nhất (tính sau bước ghép bộ 3) qua cả 3 màn.</p>
       <table class="pt-table">
         <thead>
           <tr>
@@ -516,7 +516,7 @@
         <tbody id="ptRows"></tbody>
       </table>
       <div class="pt-actions">
-        <button class="btn-copy" onclick="copyPlaytestSummary()">Copy kết quả gửi Đăng</button>
+        <button class="btn-copy" onclick="copyPlaytestSummary()">Copy kết quả</button>
         <span class="copy-msg" id="copyMsg"></span>
       </div>
     </section>
@@ -524,7 +524,7 @@
 </main>
 
 <script>
-const MODE = "PLAYTEST";
+const MODE = "SUBMISSION";
 const LEVELS = [{"level": 51, "name": "Màn 51 · Vừa (Mở nhịp)", "difficulty_target": "Vừa", "grid": "7x7", "num_colors": 5, "total_cars": 36, "color_counts": {"Y": 6, "R": 9, "B": 9, "G": 6, "P": 6}, "hidden_cars_total": 10, "blockers": {"vertical_tunnels": 2, "horizontal_tunnels": 0, "mystery_boxes": 4, "locked_curtains": 0, "curtain_preparked_cars": 0, "tunnel_queued_cars": 6}, "solver_verified": true, "solver_moves": 36, "solver_max_tray": 5, "solver_first_match_move": 3, "solver_unlock_moves": {}, "solver_nodes_explored": 73, "simulation_1000": {"runs": 1000, "win_rate_pct": 56.1, "wins": 561, "avg_peak_tray_all": 6.84, "avg_peak_tray_wins": 6.72, "avg_first_match_move": 4.15}, "tactical_sim_500": {"runs": 500, "win_rate_pct": 92.0, "avg_peak_tray_wins": 6.0}, "spec": {"level": 51, "name": "Màn 51 · Vừa (Mở nhịp)", "difficulty_target": "Vừa", "H": 7, "W": 7, "walls": [[0, 0], [0, 2], [0, 3], [0, 4], [0, 6], [1, 0], [1, 6], [2, 0], [2, 6], [4, 0], [4, 6], [5, 0], [5, 3], [5, 6], [6, 0], [6, 3], [6, 6]], "tunnels": [{"id": "T1", "r": 0, "c": 1, "dir": "D", "queue": ["R", "G", "B"], "lock": null}, {"id": "T2", "r": 0, "c": 5, "dir": "D", "queue": ["B", "Y", "P"], "lock": null}], "curtains": [], "cars": [{"r": 1, "c": 1, "color": "Y", "box": false, "key": null}, {"r": 1, "c": 2, "color": "R", "box": false, "key": null}, {"r": 1, "c": 3, "color": "B", "box": false, "key": null}, {"r": 1, "c": 4, "color": "G", "box": false, "key": null}, {"r": 1, "c": 5, "color": "P", "box": false, "key": null}, {"r": 2, "c": 1, "color": "B", "box": false, "key": null}, {"r": 2, "c": 2, "color": "G", "box": true, "key": null}, {"r": 2, "c": 3, "color": "R", "box": false, "key": null}, {"r": 2, "c": 4, "color": "Y", "box": true, "key": null}, {"r": 2, "c": 5, "color": "P", "box": false, "key": null}, {"r": 3, "c": 0, "color": "G", "box": false, "key": null}, {"r": 3, "c": 1, "color": "R", "box": false, "key": null}, {"r": 3, "c": 2, "color": "B", "box": false, "key": null}, {"r": 3, "c": 3, "color": "Y", "box": false, "key": null}, {"r": 3, "c": 4, "color": "P", "box": false, "key": null}, {"r": 3, "c": 5, "color": "B", "box": false, "key": null}, {"r": 3, "c": 6, "color": "R", "box": false, "key": null}, {"r": 4, "c": 1, "color": "P", "box": false, "key": null}, {"r": 4, "c": 2, "color": "R", "box": true, "key": null}, {"r": 4, "c": 3, "color": "B", "box": false, "key": null}, {"r": 4, "c": 4, "color": "G", "box": true, "key": null}, {"r": 4, "c": 5, "color": "Y", "box": false, "key": null}, {"r": 5, "c": 1, "color": "R", "box": false, "key": null}, {"r": 5, "c": 2, "color": "B", "box": false, "key": null}, {"r": 5, "c": 4, "color": "P", "box": false, "key": null}, {"r": 5, "c": 5, "color": "Y", "box": false, "key": null}, {"r": 6, "c": 1, "color": "R", "box": false, "key": null}, {"r": 6, "c": 2, "color": "B", "box": false, "key": null}, {"r": 6, "c": 4, "color": "G", "box": false, "key": null}, {"r": 6, "c": 5, "color": "R", "box": false, "key": null}]}, "solution_path": [[6, 1], [5, 1], [6, 5], [5, 5], [4, 5], [5, 2], [3, 5], [6, 2], [2, 5], [2, 4], [1, 5], [3, 4], [2, 3], [3, 6], [4, 2], [1, 3], [1, 5], [3, 2], [1, 4], [2, 2], [4, 4], [1, 2], [3, 1], [1, 1], [1, 1], [1, 5], [3, 3], [1, 1], [3, 0], [6, 4], [1, 1], [2, 1], [4, 3], [1, 5], [4, 1], [5, 4]]}, {"level": 52, "name": "Màn 52 · Khó (Khóa chéo 1 rèm)", "difficulty_target": "Khó", "grid": "8x7", "num_colors": 6, "total_cars": 45, "color_counts": {"Y": 9, "P": 6, "B": 9, "R": 9, "O": 6, "G": 6}, "hidden_cars_total": 21, "blockers": {"vertical_tunnels": 0, "horizontal_tunnels": 2, "mystery_boxes": 6, "locked_curtains": 1, "curtain_preparked_cars": 4, "tunnel_queued_cars": 11}, "solver_verified": true, "solver_moves": 45, "solver_max_tray": 6, "solver_first_match_move": 5, "solver_unlock_moves": {"K_BLUE": 18}, "solver_nodes_explored": 82, "simulation_1000": {"runs": 1000, "win_rate_pct": 8.4, "wins": 84, "avg_peak_tray_all": 6.99, "avg_peak_tray_wins": 6.92, "avg_first_match_move": 6.03}, "tactical_sim_500": {"runs": 500, "win_rate_pct": 36.4, "avg_peak_tray_wins": 6.62}, "spec": {"level": 52, "name": "Màn 52 · Khó (Khóa chéo 1 rèm)", "difficulty_target": "Khó", "H": 8, "W": 7, "walls": [[0, 0], [0, 3], [0, 6], [1, 0], [1, 3], [1, 6], [2, 3], [3, 0], [3, 6], [4, 0], [4, 6], [6, 0], [6, 2], [6, 4], [6, 6], [7, 0], [7, 2], [7, 4], [7, 6]], "tunnels": [{"id": "TH_L", "r": 2, "c": 0, "dir": "R", "queue": ["O", "R", "Y", "B"], "lock": null}, {"id": "TH_R", "r": 2, "c": 6, "dir": "L", "queue": ["P", "G", "B", "Y"], "lock": null}, {"id": "TC_B", "r": 3, "c": 3, "dir": "D", "queue": ["R", "O", "G"], "lock": "K_BLUE"}], "curtains": [{"key_id": "K_BLUE", "color_name": "Xanh dương đậm", "hex": "#1565C0", "top_tunnel_id": "TC_B", "cells": [[4, 3], [5, 3], [6, 3], [7, 3]]}], "cars": [{"r": 4, "c": 3, "color": "Y", "box": false, "key": null}, {"r": 5, "c": 3, "color": "P", "box": false, "key": null}, {"r": 6, "c": 3, "color": "B", "box": false, "key": null}, {"r": 7, "c": 3, "color": "R", "box": false, "key": null}, {"r": 0, "c": 1, "color": "O", "box": false, "key": null}, {"r": 0, "c": 2, "color": "P", "box": false, "key": null}, {"r": 0, "c": 4, "color": "B", "box": false, "key": null}, {"r": 0, "c": 5, "color": "Y", "box": false, "key": null}, {"r": 1, "c": 1, "color": "R", "box": false, "key": null}, {"r": 1, "c": 2, "color": "G", "box": false, "key": "K_BLUE"}, {"r": 1, "c": 4, "color": "O", "box": false, "key": null}, {"r": 1, "c": 5, "color": "R", "box": false, "key": null}, {"r": 2, "c": 1, "color": "B", "box": true, "key": null}, {"r": 2, "c": 2, "color": "Y", "box": false, "key": null}, {"r": 2, "c": 4, "color": "P", "box": false, "key": null}, {"r": 2, "c": 5, "color": "R", "box": true, "key": null}, {"r": 3, "c": 1, "color": "Y", "box": false, "key": null}, {"r": 3, "c": 2, "color": "O", "box": true, "key": null}, {"r": 3, "c": 4, "color": "G", "box": true, "key": null}, {"r": 3, "c": 5, "color": "B", "box": false, "key": null}, {"r": 4, "c": 1, "color": "P", "box": false, "key": null}, {"r": 4, "c": 2, "color": "R", "box": false, "key": null}, {"r": 4, "c": 4, "color": "Y", "box": false, "key": null}, {"r": 4, "c": 5, "color": "B", "box": false, "key": null}, {"r": 5, "c": 0, "color": "R", "box": false, "key": null}, {"r": 5, "c": 1, "color": "G", "box": true, "key": null}, {"r": 5, "c": 2, "color": "B", "box": false, "key": null}, {"r": 5, "c": 4, "color": "R", "box": false, "key": null}, {"r": 5, "c": 5, "color": "Y", "box": true, "key": null}, {"r": 5, "c": 6, "color": "P", "box": false, "key": null}, {"r": 6, "c": 1, "color": "Y", "box": false, "key": null}, {"r": 6, "c": 5, "color": "G", "box": false, "key": null}, {"r": 7, "c": 1, "color": "O", "box": false, "key": null}, {"r": 7, "c": 5, "color": "B", "box": false, "key": null}]}, "solution_path": [[7, 5], [6, 5], [5, 5], [4, 5], [3, 5], [3, 4], [4, 4], [7, 1], [6, 1], [5, 1], [2, 4], [1, 4], [4, 1], [5, 6], [3, 1], [3, 2], [2, 2], [1, 2], [4, 3], [0, 4], [2, 1], [5, 2], [1, 1], [1, 5], [2, 5], [0, 2], [2, 5], [5, 3], [2, 5], [4, 2], [4, 3], [5, 0], [0, 1], [2, 1], [4, 3], [4, 3], [2, 1], [5, 4], [7, 3], [0, 5], [2, 1], [2, 1], [2, 5], [2, 5], [6, 3]]}, {"level": 53, "name": "Màn 53 · Siêu khó (7 màu & 2 rèm)", "difficulty_target": "Siêu khó (SUPER HARD)", "grid": "8x7", "num_colors": 7, "total_cars": 54, "color_counts": {"O": 6, "R": 9, "B": 9, "Y": 9, "K": 6, "G": 9, "P": 6}, "hidden_cars_total": 26, "blockers": {"vertical_tunnels": 0, "horizontal_tunnels": 2, "mystery_boxes": 8, "locked_curtains": 2, "curtain_preparked_cars": 6, "tunnel_queued_cars": 12}, "solver_verified": true, "solver_moves": 54, "solver_max_tray": 6, "solver_first_match_move": 6, "solver_unlock_moves": {"K_BLUE": 20, "K_GREEN": 22}, "solver_nodes_explored": 85, "simulation_1000": {"runs": 1000, "win_rate_pct": 3.2, "wins": 32, "avg_peak_tray_all": 7.0, "avg_peak_tray_wins": 6.94, "avg_first_match_move": 6.54}, "tactical_sim_500": {"runs": 500, "win_rate_pct": 7.4, "avg_peak_tray_wins": 6.7}, "spec": {"level": 53, "name": "Màn 53 · Siêu khó (7 màu & 2 rèm)", "difficulty_target": "Siêu khó (SUPER HARD)", "H": 8, "W": 7, "walls": [[0, 0], [0, 3], [0, 6], [4, 0], [4, 3], [4, 6], [5, 3], [6, 3], [7, 0], [7, 6]], "tunnels": [{"id": "TH_L", "r": 3, "c": 0, "dir": "R", "queue": ["K", "Y", "R"], "lock": null}, {"id": "TH_R", "r": 3, "c": 6, "dir": "L", "queue": ["O", "G", "B"], "lock": null}, {"id": "TC_B", "r": 4, "c": 2, "dir": "D", "queue": ["P", "R", "G"], "lock": "K_BLUE"}, {"id": "TC_G", "r": 4, "c": 4, "dir": "D", "queue": ["K", "B", "Y"], "lock": "K_GREEN"}], "curtains": [{"key_id": "K_BLUE", "color_name": "Xanh dương đậm", "hex": "#1565C0", "top_tunnel_id": "TC_B", "cells": [[5, 2], [6, 2], [7, 2]]}, {"key_id": "K_GREEN", "color_name": "Xanh lá", "hex": "#2E7D32", "top_tunnel_id": "TC_G", "cells": [[5, 4], [6, 4], [7, 4]]}], "cars": [{"r": 5, "c": 2, "color": "O", "box": false, "key": null}, {"r": 6, "c": 2, "color": "R", "box": false, "key": "K_GREEN"}, {"r": 7, "c": 2, "color": "B", "box": false, "key": null}, {"r": 5, "c": 4, "color": "Y", "box": false, "key": null}, {"r": 6, "c": 4, "color": "K", "box": false, "key": null}, {"r": 7, "c": 4, "color": "G", "box": false, "key": null}, {"r": 0, "c": 1, "color": "P", "box": false, "key": null}, {"r": 0, "c": 2, "color": "G", "box": false, "key": null}, {"r": 0, "c": 4, "color": "Y", "box": false, "key": null}, {"r": 0, "c": 5, "color": "R", "box": false, "key": null}, {"r": 1, "c": 0, "color": "B", "box": false, "key": null}, {"r": 1, "c": 1, "color": "O", "box": false, "key": null}, {"r": 1, "c": 2, "color": "R", "box": true, "key": null}, {"r": 1, "c": 3, "color": "G", "box": false, "key": "K_BLUE"}, {"r": 1, "c": 4, "color": "B", "box": true, "key": null}, {"r": 1, "c": 5, "color": "K", "box": false, "key": null}, {"r": 1, "c": 6, "color": "Y", "box": false, "key": null}, {"r": 2, "c": 0, "color": "G", "box": false, "key": null}, {"r": 2, "c": 1, "color": "Y", "box": true, "key": null}, {"r": 2, "c": 2, "color": "P", "box": false, "key": null}, {"r": 2, "c": 3, "color": "O", "box": true, "key": null}, {"r": 2, "c": 4, "color": "R", "box": false, "key": null}, {"r": 2, "c": 5, "color": "G", "box": true, "key": null}, {"r": 2, "c": 6, "color": "P", "box": false, "key": null}, {"r": 3, "c": 1, "color": "R", "box": true, "key": null}, {"r": 3, "c": 2, "color": "B", "box": false, "key": null}, {"r": 3, "c": 3, "color": "Y", "box": false, "key": null}, {"r": 3, "c": 4, "color": "G", "box": false, "key": null}, {"r": 3, "c": 5, "color": "B", "box": true, "key": null}, {"r": 4, "c": 1, "color": "K", "box": false, "key": null}, {"r": 4, "c": 5, "color": "O", "box": false, "key": null}, {"r": 5, "c": 0, "color": "Y", "box": false, "key": null}, {"r": 5, "c": 1, "color": "G", "box": false, "key": null}, {"r": 5, "c": 5, "color": "R", "box": false, "key": null}, {"r": 5, "c": 6, "color": "B", "box": false, "key": null}, {"r": 6, "c": 0, "color": "P", "box": false, "key": null}, {"r": 6, "c": 1, "color": "R", "box": true, "key": null}, {"r": 6, "c": 5, "color": "Y", "box": false, "key": null}, {"r": 6, "c": 6, "color": "O", "box": false, "key": null}, {"r": 7, "c": 1, "color": "K", "box": false, "key": null}, {"r": 7, "c": 3, "color": "P", "box": false, "key": null}, {"r": 7, "c": 5, "color": "B", "box": false, "key": null}]}, "solution_path": [[7, 1], [6, 1], [5, 1], [4, 1], [3, 1], [3, 1], [3, 1], [3, 1], [2, 1], [5, 0], [2, 0], [2, 2], [6, 0], [7, 3], [1, 0], [3, 2], [7, 5], [1, 1], [2, 3], [1, 3], [5, 2], [6, 2], [2, 4], [1, 2], [2, 5], [0, 2], [3, 4], [0, 1], [2, 6], [5, 2], [1, 4], [3, 5], [7, 2], [0, 4], [1, 6], [6, 5], [0, 5], [5, 2], [5, 5], [3, 5], [4, 5], [6, 6], [3, 5], [5, 2], [7, 4], [1, 5], [6, 4], [3, 3], [5, 4], [5, 4], [3, 5], [5, 4], [5, 4], [5, 6]]}];
 
 const CAR_PAL = {
@@ -728,7 +728,6 @@ function applyMoveRaw(st, key, autoClearMatch) {
   }
   st.tray.push(car.color);
   st.tray.sort();
-  if (st.tray.length > st.maxTray) st.maxTray = st.tray.length;
 
   let matchedCol = null;
   const cnt = {};
@@ -740,13 +739,17 @@ function applyMoveRaw(st, key, autoClearMatch) {
     let rem = 3;
     st.tray = st.tray.filter(x => (x === matchedCol && rem > 0) ? (rem--, false) : true);
   }
+  // Track maxTray AFTER resolving match-3 so winning runs never display a confusing 7/7
+  const postClearLen = matchedCol ? (autoClearMatch ? st.tray.length : st.tray.length - 3) : st.tray.length;
+  if (postClearLen > st.maxTray) st.maxTray = postClearLen;
   spawnAll(st);
   return { matchedCol, unlockedNum };
 }
 
 /* ===== SOFT-3D SVG GRAPHICS ===== */
 function svgWall() {
-  return `<svg viewBox="0 0 58 58"><rect x="3" y="5.5" width="52" height="52" rx="8" fill="#1E293B" opacity="0.30"/><rect x="2" y="4" width="52" height="52" rx="8" fill="#B5865A"/><rect x="2" y="2" width="52" height="50" rx="8" fill="#E8C7A1" stroke="#C5986D" stroke-width="1.2"/><rect x="5" y="5" width="46" height="4" rx="2" fill="#F6E3CA" opacity="0.72"/><line x1="5" y1="28" x2="51" y2="28" stroke="#C5986D" stroke-width="1.1" opacity="0.65"/><line x1="28" y1="5" x2="28" y2="28" stroke="#C5986D" stroke-width="1.1" opacity="0.65"/><line x1="16" y1="28" x2="16" y2="49" stroke="#C5986D" stroke-width="1.1" opacity="0.65"/><line x1="40" y1="28" x2="40" y2="49" stroke="#C5986D" stroke-width="1.1" opacity="0.65"/></svg>`;
+  // Raised 3D stone sidewalk curb (upgraded from playtester P3 feedback for clearer obstacle contrast)
+  return `<svg viewBox="0 0 58 58"><rect x="2.5" y="5.5" width="53" height="52" rx="8" fill="#0F172A" opacity="0.46"/><rect x="1.5" y="3.5" width="55" height="53" rx="8.5" fill="#7C5332" stroke="#452B17" stroke-width="1.3"/><rect x="2.5" y="1.5" width="53" height="49.5" rx="7.5" fill="#E6C29A" stroke="#9C6E44" stroke-width="1.5"/><rect x="5.5" y="4.5" width="47" height="4.5" rx="2" fill="#F8E7D0" opacity="0.85"/><line x1="5" y1="26" x2="53" y2="26" stroke="#A17247" stroke-width="1.4" opacity="0.8"/><line x1="29" y1="4.5" x2="29" y2="26" stroke="#A17247" stroke-width="1.4" opacity="0.8"/><line x1="17" y1="26" x2="17" y2="48" stroke="#A17247" stroke-width="1.4" opacity="0.8"/><line x1="41" y1="26" x2="41" y2="48" stroke="#A17247" stroke-width="1.4" opacity="0.8"/><rect x="4" y="46.5" width="50" height="3" rx="1.5" fill="#B58355" opacity="0.7"/></svg>`;
 }
 function svgBox() {
   return `<svg viewBox="0 0 58 58"><rect x="6" y="8.5" width="47" height="47" rx="10" fill="#0F172A" opacity="0.34"/><rect x="5" y="7" width="47" height="47" rx="10" fill="#7C431C"/><rect x="5" y="4.5" width="47" height="45" rx="9.5" fill="#C47D42" stroke="#854D27" stroke-width="1.4"/><rect x="11" y="10.5" width="35" height="33" rx="4" fill="#AE6832" stroke="#854D27" stroke-width="1"/><line x1="12" y1="11.5" x2="45" y2="42.5" stroke="#854D27" stroke-width="1.5" opacity="0.5"/><line x1="45" y1="11.5" x2="12" y2="42.5" stroke="#854D27" stroke-width="1.5" opacity="0.5"/><circle cx="9" cy="8.5" r="1.6" fill="#FDE68A"/><circle cx="48" cy="8.5" r="1.6" fill="#FDE68A"/><circle cx="9" cy="45.5" r="1.6" fill="#FDE68A"/><circle cx="48" cy="45.5" r="1.6" fill="#FDE68A"/><text x="28.5" y="28.5" text-anchor="middle" dominant-baseline="central" font-family="Be Vietnam Pro, sans-serif" font-size="25" font-weight="800" fill="#FFFBEB" stroke="#6B3715" stroke-width="1">?</text></svg>`;
