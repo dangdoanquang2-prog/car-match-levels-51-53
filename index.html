@@ -976,7 +976,7 @@ function copyPlaytestSummary() {
   });
   navigator.clipboard.writeText(lines.join('\n')).then(() => {
     const msg = document.getElementById('copyMsg');
-    msg.textContent = 'Đã copy! Dán gửi lại cho Đăng nhé.';
+    msg.textContent = 'Đã sao chép kết quả chơi thử.';
     setTimeout(() => { msg.textContent = ''; }, 3000);
   });
 }
